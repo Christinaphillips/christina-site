@@ -2,15 +2,15 @@
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 :root {
-  --bg:        #0D1117;
-  --bg-panel:  #161B22;
-  --bg-inset:  #0A0D12;
-  --border:    #232B36;
-  --green:     #22D3EE;
-  --green-dim: #4A5578;
-  --green-br:  #C4CEE0;
-  --amber:     #22D3EE;
-  --amber-dim: #0E9AB0;
+  --bg:        #FFFFFF;
+  --bg-panel:  #F5F5F5;
+  --bg-inset:  #F7F7F7;
+  --border:    #E0E0E0;
+  --green:     #000000;
+  --green-dim: #6B6B6B;
+  --green-br:  #000000;
+  --amber:     #000000;
+  --amber-dim: #333333;
 }
 
 html { scroll-behavior: smooth; }
@@ -27,6 +27,7 @@ body {
 
 /* subtle scanline texture */
 body::before {
+  display: none;
   content: '';
   position: fixed;
   inset: 0;
@@ -56,7 +57,7 @@ body::before {
 .dot { width: 11px; height: 11px; border-radius: 50%; }
 .dot.r { background: #e05a4a; }
 .dot.y { background: #d9a441; }
-.dot.g { background: var(--green); }
+.dot.g { background: #5fbf5a; }
 .term-bar-title {
   margin-left: 8px;
   font-size: 12px;
@@ -231,3 +232,9 @@ body::before {
   .term-nav { display: none; }
   body { font-size: 14px; }
 }
+
+/* ── Light theme: keep links distinguishable ── */
+.term-nav a,
+.media-row .m-title,
+.contact-out a { text-decoration: underline; text-underline-offset: 3px; }
+.chat-hint:hover { background: var(--bg-panel); }
